@@ -1,0 +1,14 @@
+name: Python CI Automation
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+      - name: set up python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: run python test
+        run: python -m unittest -v 
